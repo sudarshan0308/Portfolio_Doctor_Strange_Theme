@@ -109,12 +109,6 @@ export const portfolioData = {
     },
   ],
 
-  certifications: [
-    'Oracle Cloud Infrastructure Certified Generative AI Professional — Sep 2025',
-    'Oracle Cloud Infrastructure Certified Architect Associate — Sep 2025',
-    'AWS Certified Solutions Architect – Associate — Jan 2025',
-  ],
-
   projects: [
     {
       name: 'SkillStack',
