@@ -21,7 +21,7 @@ export const portfolioData = {
   email: 'sudarshan0308@gmail.com',
   phone: '+91 80087 37286',
   location: 'India · Open to global roles',
-  resumeUrl: './Sudarshana_Murthy_Vishnubhotla.pdf',
+  resumeUrl: '/Sudarshana_Murthy_Vishnubhotla.pdf',
   profileInitials: 'SM',
   links: {
     linkedin: 'https://www.linkedin.com/in/sudarshanamurthy',
@@ -31,7 +31,7 @@ export const portfolioData = {
   hero: {
     kicker: 'THE MYSTIC ARTS OF CODE',
     headline:
-      '5+ years building autonomous AI workflows, MCP integrations, structured LLM outputs & persistent agent memory.',
+      '5+ years of IT experience including building autonomous AI workflows, MCP integrations, structured LLM outputs & persistent agent memory.',
     prompt: 'SCROLL TO ENTER THE PORTAL',
   },
 
