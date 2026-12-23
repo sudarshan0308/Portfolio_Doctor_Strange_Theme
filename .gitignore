@@ -1,0 +1,17 @@
+# PDF resume - excluded from repo per privacy terms
+public/Sudarshana_Murthy_Vishnubhotla.pdf
+
+# Dependency directories
+node_modules/
+
+# Production build output
+dist/
+
+# Environment variables
+.env*
+
+# Vite/React temp files
+.temp*
+
+# Logs
+*.log

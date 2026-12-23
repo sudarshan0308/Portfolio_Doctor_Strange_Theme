@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#030305" />
+    <meta
+      name="description"
+      content="Eldritch Portal - an interactive 3D developer portfolio. Scroll through a golden Doctor Strange style mandala portal into a cosmic universe of work and experience."
+    />
+    <title>Eldritch Portal — 3D Developer Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23030305'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23FFB300' stroke-width='3'/%3E%3Ccircle cx='32' cy='32' r='13' fill='none' stroke='%23FF6D00' stroke-width='2' stroke-dasharray='5 4'/%3E%3Ccircle cx='32' cy='32' r='5' fill='%23FFF4D2'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <!-- Persistent WebGL layer behind all HUD content -->
+    <canvas id="scene" aria-hidden="true"></canvas>
+    <div id="grain" aria-hidden="true"></div>
+    <div id="vignette" aria-hidden="true"></div>
+
+    <!-- Minimal fixed brand + progress rail -->
+    <header class="brand glass" aria-label="Portfolio identity">
+      <span class="brand-sigil" aria-hidden="true"></span>
+      <span id="brand-name">—</span>
+      <span class="brand-role" id="brand-role">—</span>
+    </header>
+
+    <nav class="rail" aria-label="Section progress">
+      <div class="rail-track"><div class="rail-fill" id="rail-fill"></div></div>
+      <ul class="rail-labels">
+        <li data-stage="0"><span>01</span>Spell</li>
+        <li data-stage="1"><span>02</span>Enter</li>
+        <li data-stage="2"><span>03</span>Universe</li>
+        <li data-stage="3"><span>04</span>Portal Exit</li>
+      </ul>
+    </nav>
+
+    <div class="hud-stage" id="stage-label" aria-hidden="true">STAGE 01 · THE SPELL CASTING</div>
+
+    <!-- ========================= FIXED HUD LAYER (scrubbed by scroll progress) ========================= -->
+    <div id="hud-layer">
+    <!-- ========================= STAGE 1 : SPELL CASTING ========================= -->
+    <section class="sheet stage-hero" id="hero" aria-label="Introduction">
+      <div class="hero-inner">
+        <p class="hero-kicker" id="hero-kicker">THE MYSTIC ARTS OF CODE</p>
+        <h1 class="hero-name" id="hero-name">
+          <span class="nm" data-text="——"></span>
+        </h1>
+        <p class="hero-role" id="hero-role">——</p>
+        <p class="hero-bio" id="hero-bio"></p>
+
+        <div class="hero-cta">
+          <button class="btn btn-primary" id="enter-btn" type="button">
+            <span class="btn-glyph" aria-hidden="true">✦</span> Enter the Portal
+          </button>
+          <a class="btn btn-ghost" href="#stage-about" data-scroll-to="0.42">View Resume</a>
+          <a class="btn btn-ghost" id="hero-resume" href="#" target="_blank" rel="noopener noreferrer">Download PDF ↓</a>
+        </div>
+
+        <div class="hero-prompt" id="hero-prompt" aria-live="polite">
+          <span class="prompt-line" aria-hidden="true"></span>
+          <span class="prompt-text">SCROLL TO ENTER THE PORTAL</span>
+          <span class="prompt-line" aria-hidden="true"></span>
+        </div>
+      </div>
+      <div class="scroll-cue" aria-hidden="true">
+        <span class="mouse"><i></i></span>
+        <span class="cue-text">SCROLL</span>
+      </div>
+    </section>
+
+    <!-- ========================= STAGE 3 : INSIDE MY UNIVERSE ========================= -->
+    <main id="universe">
+      <!-- ABOUT -->
+      <section class="sheet sheet-l" id="stage-about" data-stage="2" aria-label="About me">
+        <figure class="eldritch-frame frame-right" aria-hidden="true">
+          <img src="./first_image.jpeg" alt="" loading="lazy" decoding="async" data-fallback="SM" onerror="this.closest('.eldritch-frame').classList.add('is-fallback')" />
+          <span class="frame-shade" aria-hidden="true"></span>
+          <span class="frame-fallback" aria-hidden="true">SM</span>
+        </figure>
+        <article class="glass card about-card">
+          <header class="card-head">
+            <span class="eyebrow">01 — ORIGIN</span>
+            <h2>About <em>Me</em></h2>
+          </header>
+          <p class="about-lead" id="about-lead"></p>
+          <p class="about-body" id="about-body"></p>
+          <ul class="about-stats" id="about-stats"></ul>
+          <div class="about-creds">
+            <div class="cred-block">
+              <div class="skill-group-title">Education</div>
+              <ul class="cred-list" id="education-list"></ul>
+            </div>
+            <div class="cred-block">
+              <div class="skill-group-title">Certifications</div>
+              <ul class="cred-list" id="certs-list"></ul>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- SKILLS -->
+      <section class="sheet sheet-r" id="stage-skills" data-stage="2" aria-label="Skills">
+        <figure class="eldritch-frame frame-left" aria-hidden="true">
+          <img src="./second_image.jpeg" alt="" loading="lazy" decoding="async" data-fallback="SM" onerror="this.closest('.eldritch-frame').classList.add('is-fallback')" />
+          <span class="frame-shade" aria-hidden="true"></span>
+          <span class="frame-fallback" aria-hidden="true">SM</span>
+        </figure>
+        <article class="glass card skills-card">
+          <header class="card-head">
+            <span class="eyebrow">02 — ARSENAL</span>
+            <h2>Skills &amp; <em>Spellcraft</em></h2>
+          </header>
+          <div class="skill-groups" id="skill-groups"></div>
+        </article>
+      </section>
+
+      <!-- EXPERIENCE -->
+      <section class="sheet sheet-l" id="stage-experience" data-stage="2" aria-label="Experience">
+        <figure class="eldritch-frame frame-right" aria-hidden="true">
+          <img src="./first_image.jpeg" alt="" loading="lazy" decoding="async" data-fallback="SM" onerror="this.closest('.eldritch-frame').classList.add('is-fallback')" />
+          <span class="frame-shade" aria-hidden="true"></span>
+          <span class="frame-fallback" aria-hidden="true">SM</span>
+        </figure>
+        <article class="glass card experience-card">
+          <header class="card-head">
+            <span class="eyebrow">03 — CHRONICLES</span>
+            <h2>Experience</h2>
+          </header>
+          <div class="timeline" id="experience-list"></div>
+        </article>
+      </section>
+
+      <!-- PROJECTS -->
+      <section class="sheet sheet-r" id="stage-projects" data-stage="2" aria-label="Projects">
+        <figure class="eldritch-frame frame-left" aria-hidden="true">
+          <img src="./second_image.jpeg" alt="" loading="lazy" decoding="async" data-fallback="SM" onerror="this.closest('.eldritch-frame').classList.add('is-fallback')" />
+          <span class="frame-shade" aria-hidden="true"></span>
+          <span class="frame-fallback" aria-hidden="true">SM</span>
+        </figure>
+        <article class="glass card projects-card">
+          <header class="card-head">
+            <span class="eyebrow">04 — ARTIFACTS</span>
+            <h2>Projects</h2>
+          </header>
+          <div class="projects-grid" id="projects-grid"></div>
+        </article>
+      </section>
+
+      <!-- STAGE 4 : EXIT / CONTACT -->
+      <section class="sheet sheet-center" id="stage-contact" data-stage="3" aria-label="Contact">
+        <article class="glass card contact-card">
+          <span class="eyebrow">05 — PORTAL EXIT</span>
+          <h2>Open a <em>New Dimension</em></h2>
+          <p class="contact-lead">
+            Have a project, a role, or an impossible idea? Let's bend reality together.
+          </p>
+          <div class="contact-actions" id="contact-actions"></div>
+          <div class="contact-links" id="contact-links"></div>
+          <p class="footer-note" id="footer-note"></p>
+        </article>
+      </section>
+    </main>
+    </div><!-- /#hud-layer -->
+
+    <!-- Invisible spacer that defines the total scroll length (height set by JS) -->
+    <div id="scroll-track" aria-hidden="true"></div>
+
+    <div class="cursor-aura" id="cursor-aura" aria-hidden="true"></div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
+

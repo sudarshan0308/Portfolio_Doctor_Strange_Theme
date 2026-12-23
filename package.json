@@ -1,0 +1,20 @@
+{
+  "name": "eldritch-portal-portfolio",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Doctor Strange inspired 3D WebGL portfolio - scroll through an Eldritch golden portal into a cosmic resume universe.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "gsap": "^3.12.5",
+    "three": "^0.170.0"
+  },
+  "devDependencies": {
+    "terser": "^5.51.4",
+    "vite": "^5.4.11"
+  }
+}
