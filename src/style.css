@@ -1192,3 +1192,24 @@ button {
     transition-delay: 0s !important;
   }
 }
+
+/* ---------- RIGHT-EDGE SCROLL & OVERFLOW FIXES ---------- */
+/* Reserve right clearance for the fixed .rail (right: 22px) so inner scrollbars
+never overlap the stage rail. */
+.html,
+body {
+  padding-right: 28px;
+  box-sizing: border-box;
+}
+
+/* Hide native scrollbars while preserving scroll functionality */
+html {
+  scrollbar-width: none;
+  -webkit-scrollbar: none;
+}
+
+/* Prevent nested scroll/drag events from hijacking outer portal progress */
+html *,
+body * {
+  overscroll-behavior: contain;
+}
