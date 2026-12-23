@@ -4,7 +4,7 @@
 
 A Doctor Strange-inspired, scroll-driven 3D WebGL portfolio that invites visitors to step through a golden mandala into a cosmic gallery of projects, skills, and experience. Built with raw Three.js, procedural GLSL shaders, and GSAP — no image assets, 100% code-generated.
 
-[![Live Demo](https://img.shields.io/badge/Live%20Demo—%20Coming%20Soon-ff6f61?style=for-the-badge)](https://portal-eldritch.vercel.app)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-ff6f61?style=for-the-badge)](https://sudarshanportfolio-tau.vercel.app)
 [![Three.js](https://img.shields.io/badge/Three.js-000000?style=for-the-badge&logo=three.js&logoColor=white)](https://threejs.org)
 [![GSAP](https://img.shields.io/badge/GSAP-88CEFF?style=for-the-badge&logo=greensock&logoColor=black)](https://greensock.com)
 [![Vite](https://img.shields.io/badge/Vite-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev)
