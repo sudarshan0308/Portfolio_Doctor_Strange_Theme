@@ -1,5 +1,5 @@
-# PDF resume - excluded from repo per privacy terms
-public/Sudarshana_Murthy_Vishnubhotla.pdf
+# PDF resume - excluded from repo per privacy terms (negated for download)
+!public/Sudarshana_Murthy_Vishnubhotla.pdf
 
 # Dependency directories
 node_modules/

@@ -157,7 +157,7 @@ export function initHud(data, options = {}) {
       <a class="btn btn-primary" href="mailto:${escapeHtml(data.email)}">
         <span class="btn-glyph" aria-hidden="true">✦</span> Email Me
       </a>
-      <a class="btn btn-ghost" href="${escapeHtml(data.resumeUrl)}" target="_blank" rel="noopener noreferrer">
+      <a class="btn btn-ghost" href="${escapeHtml(data.resumeUrl)}" download="Sudarshana_Murthy_Vishnubhotla.pdf" target="_blank" rel="noopener noreferrer">
         Download Resume ↓
       </a>`;
   }
