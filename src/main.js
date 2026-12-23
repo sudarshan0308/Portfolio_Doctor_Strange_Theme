@@ -21,7 +21,7 @@ export const portfolioData = {
   email: 'sudarshan0308@gmail.com',
   phone: '+91 80087 37286',
   location: 'India · Open to global roles',
-  resumeUrl: '/Sudarshana_Murthy_Vishnubhotla.pdf',
+  resumeUrl: './Sudarshana_Murthy_Vishnubhotla.pdf',
   profileInitials: 'SM',
   links: {
     linkedin: 'https://www.linkedin.com/in/sudarshanamurthy',
@@ -57,41 +57,54 @@ export const portfolioData = {
 
   experience: [
     {
-      role: 'Software Engineer',
       company: 'DSIG IT Solutions',
-      period: 'Sep 2026 — Present',
+      role: 'Software Engineer',
+      period: 'Sep 2026 – Present',
+      location: 'India',
       highlights: [
-        'Architecting autonomous AI workflows with Mastra, MCP integrations and persistent agent memory.',
-        'Designing structured LLM outputs with Zod schemas and deterministic guardrails.',
-      ],
+        'Architected and shipped TicketFlow, an enterprise AI helpdesk platform (React 18, TypeScript, Express.js, PostgreSQL), featuring TicketFlow Triage with structured outputs (Zod) and OpenRouter LLMs for automated issue classification, priority assignment, and routing.',
+        'Built multi-turn AI support agents using Mastra, CopilotKit, and MCP, integrating Hindsight AI persistent memory to retain user and ticket context across sessions.',
+        'Engineered a RAG and knowledgebase pipeline with strict citation gates, model fallback routing, and human-in-the-loop ticket closure controls to prevent ungrounded responses.',
+        'Built a 23-case PostgreSQL evaluation suite (ticketflow-assistant-evals) using deterministic and LLM-as-a-Judge scorers (grounding, hallucination, tone), cost tracking, and Jest/Playwright tests.'
+      ]
     },
     {
-      role: 'Software Engineer',
       company: 'Genpact',
-      period: 'Oct 2025 — Sep 2026',
+      role: 'Associate',
+      period: 'Oct 2025 – Sep 2026',
+      location: 'India',
       highlights: [
-        'Delivering production AI solutions end-to-end, from retrieval pipelines to agentic tool use.',
-        'Collaborated with cross-functional teams to ship reliable, cloud-native services.',
-      ],
+        'Developed and maintained REST APIs and Webhook integrations for Meta platforms (Facebook, Instagram, WhatsApp Business APIs), ensuring reliable real-time communication and data synchronization.',
+        'Built and optimized backend integration workflows handling API authentication, access token management, webhook verification, and automated business messaging.',
+        'Debugged production API failures, webhook delivery issues, permissions, and version upgrades in collaboration with engineering and support teams.',
+        'Monitored API performance and logs to improve system stability while documenting integration workflows, debugging procedures, and escalation processes.'
+      ]
     },
     {
-      role: 'Java Full Stack Developer',
       company: 'Digitran Tech Solutions',
-      period: 'Dec 2024 — Oct 2025',
+      role: 'Python Developer',
+      period: 'Dec 2024 – Oct 2025',
+      location: 'Freelancer, Remote',
       highlights: [
-        'Built full-stack features across Java backends, REST APIs and React frontends.',
-        'Improved release quality with automated testing and CI checks.',
-      ],
+        'Designed and implemented Generative AI-powered modules for a cloud-based analytics platform (CPAR), improving predictive insights and decision-making.',
+        'Developed intelligent forecasting systems using LLMs and ML models for risk prediction and profitability optimization.',
+        'Built and deployed scalable APIs and dashboards on AWS/Azure cloud infrastructure for real-time analytics.',
+        'Applied Python, NumPy, and Random Forest models to model macroeconomic risk scenarios.',
+        'Collaborated with solution architects and data engineers in Agile sprints to deliver high-impact features.'
+      ]
     },
     {
-      role: 'Software Engineer',
       company: 'Atos Syntel',
-      period: 'Dec 2019 — Dec 2021',
+      role: 'Associate consultant',
+      period: 'Dec 2019 – Dec 2021',
+      location: 'India',
       highlights: [
-        'Delivered enterprise software solutions and production client support.',
-        'Worked across the full delivery lifecycle in an agile team.',
-      ],
-    },
+        'Automated and administered enterprise PaaS (Cloud Foundry, BOSH, VMware vSphere) and AWS infrastructure for Bayer and Bentley Motors, cutting manual config time by 35% and maintaining 99.9% uptime.',
+        'Boosted observability using Prometheus, Nagios, and Kibana (cutting MTTR by 40%), while implementing disaster recovery, automated backups, and CI/CD enhancements.',
+        'Built an AI-powered medical scheduling chatbot (Python, Dialogflow) that automated 90% of patient queries and reduced admin workload by 30%.',
+        'Integrated ABBYY FlexiCapture for unstructured medical document extraction (boosting accuracy by 25% and cutting processing time by 40%) alongside HIPAA-compliant EHR/portal API integrations.'
+      ]
+    }
   ],
 
   education: [
