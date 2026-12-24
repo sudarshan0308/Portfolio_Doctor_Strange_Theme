@@ -350,11 +350,35 @@ function boot() {
   let targetProgress = progress;
   let lastHudP = -1;
 
+  /* ---------- Tall-sheet reading scroll ----------
+     The Experience and Projects cards can be taller than the viewport.
+     A nested user-scrollable box inside the scroll-driven story swallows
+     wheel/touch input and freezes the journey, so the card body is clipped
+     (overflow: hidden — NOT user scrollable) and its scrollTop is driven by
+     page progress past the point where the card becomes active. The card
+     header stays pinned above the scrolling body. */
+  const tallCards = [
+    { body: document.querySelector('#stage-experience .timeline'), win: SHEET_WINDOWS.experience },
+    { body: document.querySelector('#stage-projects .projects-grid'), win: SHEET_WINDOWS.projects },
+  ];
+  const applyTallCardScroll = (p) => {
+    tallCards.forEach(({ body, win }) => {
+      if (!body || !win || !win.in) return;
+      const inE = win.in[1];
+      const outS = win.out ? win.out[0] : 1;
+      const span = outS - inE;
+      const t = span > 0 ? clamp01((p - inE) / span) : 0;
+      const overflow = Math.max(0, body.scrollHeight - body.clientHeight);
+      body.scrollTop = overflow > 0 ? t * overflow : 0;
+    });
+  };
+
   const pushHud = (p) => {
     if (Math.abs(p - lastHudP) > 0.0008 || lastHudP < 0) {
       lastHudP = p;
       hud.update(p);
       sheets.apply(p);
+      applyTallCardScroll(p);
       scene.setProgressTarget(p);
     }
   };

@@ -22,7 +22,10 @@
     <link rel="stylesheet" href="/src/style.css" />
   </head>
   <body>
-    <!-- Persistent WebGL layer behind all HUD content -->
+    <!-- Persistent WebGL layer behind all HUD content.
+         The HUD layer sits ABOVE the canvas in the hit-test order, so wheel /
+         touch events over the hero land on the text (and bubble to window)
+         instead of being swallowed by the canvas. -->
     <canvas id="scene" aria-hidden="true"></canvas>
     <div id="grain" aria-hidden="true"></div>
     <div id="vignette" aria-hidden="true"></div>
