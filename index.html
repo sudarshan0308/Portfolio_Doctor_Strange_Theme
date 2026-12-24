@@ -27,6 +27,9 @@
     <div id="grain" aria-hidden="true"></div>
     <div id="vignette" aria-hidden="true"></div>
 
+    <!-- The 4.6 MB photo pair is attached lazily by main.js once the portal is
+         running; no photo is needed to draw the first screen. -->
+
     <!-- Minimal fixed brand + progress rail -->
     <header class="brand glass" aria-label="Portfolio identity">
       <span class="brand-sigil" aria-hidden="true"></span>
@@ -83,7 +86,7 @@
       <!-- ABOUT -->
       <section class="sheet sheet-l" id="stage-about" data-stage="2" aria-label="About me">
         <figure class="eldritch-frame frame-right" aria-hidden="true">
-          <img src="./first_image.jpeg" alt="" loading="lazy" decoding="async" data-fallback="SM" onerror="this.closest('.eldritch-frame').classList.add('is-fallback')" />
+          <img data-src="./first_image.jpeg" alt="" loading="lazy" decoding="async" data-fallback="SM" onerror="this.closest('.eldritch-frame').classList.add('is-fallback')" />
           <span class="frame-shade" aria-hidden="true"></span>
           <span class="frame-fallback" aria-hidden="true">SM</span>
         </figure>
@@ -111,7 +114,7 @@
       <!-- SKILLS -->
       <section class="sheet sheet-r" id="stage-skills" data-stage="2" aria-label="Skills">
         <figure class="eldritch-frame frame-left" aria-hidden="true">
-          <img src="./second_image.jpeg" alt="" loading="lazy" decoding="async" data-fallback="SM" onerror="this.closest('.eldritch-frame').classList.add('is-fallback')" />
+          <img data-src="./second_image.jpeg" alt="" loading="lazy" decoding="async" data-fallback="SM" onerror="this.closest('.eldritch-frame').classList.add('is-fallback')" />
           <span class="frame-shade" aria-hidden="true"></span>
           <span class="frame-fallback" aria-hidden="true">SM</span>
         </figure>
@@ -127,7 +130,7 @@
       <!-- EXPERIENCE -->
       <section class="sheet sheet-l" id="stage-experience" data-stage="2" aria-label="Experience">
         <figure class="eldritch-frame frame-right" aria-hidden="true">
-          <img src="./first_image.jpeg" alt="" loading="lazy" decoding="async" data-fallback="SM" onerror="this.closest('.eldritch-frame').classList.add('is-fallback')" />
+          <img data-src="./first_image.jpeg" alt="" loading="lazy" decoding="async" data-fallback="SM" onerror="this.closest('.eldritch-frame').classList.add('is-fallback')" />
           <span class="frame-shade" aria-hidden="true"></span>
           <span class="frame-fallback" aria-hidden="true">SM</span>
         </figure>
@@ -143,7 +146,7 @@
       <!-- PROJECTS -->
       <section class="sheet sheet-r" id="stage-projects" data-stage="2" aria-label="Projects">
         <figure class="eldritch-frame frame-left" aria-hidden="true">
-          <img src="./second_image.jpeg" alt="" loading="lazy" decoding="async" data-fallback="SM" onerror="this.closest('.eldritch-frame').classList.add('is-fallback')" />
+          <img data-src="./second_image.jpeg" alt="" loading="lazy" decoding="async" data-fallback="SM" onerror="this.closest('.eldritch-frame').classList.add('is-fallback')" />
           <span class="frame-shade" aria-hidden="true"></span>
           <span class="frame-fallback" aria-hidden="true">SM</span>
         </figure>

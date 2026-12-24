@@ -73,22 +73,18 @@ button {
   touch-action: pan-y;
 }
 
+/* Film grain: a STATIC tile, composited once. (Previously a 900%-sized SVG
+   feTurbulence layer re-blended with mix-blend-mode:overlay every frame —
+   that forced a full-viewport blend/mask pass on every animation frame,
+   which is what made the page feel like it hung.) */
 #grain {
   position: fixed;
-  inset: -50%;
+  inset: 0;
   z-index: 4;
   pointer-events: none;
-  opacity: 0.07;
-  mix-blend-mode: overlay;
+  opacity: 0.06;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  animation: grainShift 0.9s steps(3) infinite;
-}
-
-@keyframes grainShift {
-  0% { transform: translate(0, 0); }
-  33% { transform: translate(-2%, 1.5%); }
-  66% { transform: translate(1.5%, -2%); }
-  100% { transform: translate(0, 0); }
+  background-size: 160px 160px;
 }
 
 #vignette {
@@ -100,13 +96,15 @@ button {
 }
 
 /* ---------- Shared glassmorphism ---------- */
+/* Backdrop blur is intentionally NOT used on the large cards: the animated
+   WebGL canvas sits behind them, so a live backdrop-filter would re-sample
+   and blur the full canvas every frame. A slightly more opaque gradient and
+   a light inner rim gives the same glass read at a fraction of the cost. */
 .glass {
-  background: linear-gradient(155deg, rgba(26, 18, 7, 0.72), rgba(7, 6, 9, 0.68));
-  -webkit-backdrop-filter: blur(16px) saturate(140%);
-  backdrop-filter: blur(16px) saturate(140%);
+  background: linear-gradient(155deg, rgba(26, 18, 7, 0.9), rgba(7, 6, 9, 0.88));
   border: 1px solid var(--line);
   box-shadow:
-    inset 0 1px 0 rgba(255, 244, 210, 0.08),
+    inset 0 1px 0 rgba(255, 244, 210, 0.1),
     0 24px 80px rgba(0, 0, 0, 0.55),
     var(--glow);
 }
@@ -236,9 +234,7 @@ button {
   padding: 8px 16px;
   border-radius: 999px;
   border: 1px solid rgba(255, 179, 0, 0.16);
-  background: rgba(8, 6, 3, 0.45);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
+  background: rgba(8, 6, 3, 0.72);
   white-space: nowrap;
   pointer-events: none;
   opacity: 0.85;
@@ -255,7 +251,6 @@ button {
   pointer-events: none;
   z-index: 2;
   background: radial-gradient(circle, rgba(255, 179, 0, 0.09) 0%, rgba(255, 109, 0, 0.04) 35%, transparent 68%);
-  mix-blend-mode: screen;
   opacity: 0;
   transition: opacity 0.6s ease;
   will-change: transform;
@@ -287,7 +282,8 @@ button {
   padding: 86px 6vw 78px;
   pointer-events: none;
   visibility: hidden;
-  will-change: transform, opacity, filter;
+  /* No blanket will-change here — the JS sheet controller promotes only the
+     currently .in sheet; six always-promoted layers cost a lot of GPU memory. */
 }
 .sheet > * {
   pointer-events: auto;
@@ -323,7 +319,7 @@ button {
   flex-direction: column;
   align-items: center;
   gap: 4px;
-  will-change: transform, opacity, filter;
+  will-change: transform, opacity;
 }
 
 .hero-kicker {
@@ -415,9 +411,7 @@ button {
   box-shadow: 0 6px 24px rgba(0, 0, 0, 0.6);
 }
 .hero-cta .btn-ghost {
-  background: rgba(10, 8, 4, 0.72);
-  -webkit-backdrop-filter: blur(12px);
-  backdrop-filter: blur(12px);
+  background: rgba(10, 8, 4, 0.82);
 }
 
 .hero-prompt {

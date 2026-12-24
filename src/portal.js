@@ -937,7 +937,7 @@ export function buildPortalScene(canvas, options = {}) {
   /* ==========================================================================
    *  UPDATE
    * ========================================================================== */
-  function update(dt, time, pointerX, pointerY) {
+  function updateScene(dt, time, pointerX, pointerY) {
     /* Smooth progress toward the scroll target (extra frame-level lerp for
        silky camera transitions on top of the page's scroll damping) */
     const k = 1 - Math.exp(-dt * 14);
@@ -1087,11 +1087,55 @@ export function buildPortalScene(canvas, options = {}) {
   /* ---------- Initial sizing ---------- */
   resize();
 
+  /* ---------- Adaptive quality watchdog ----------
+     If the machine cannot hold a usable frame rate (integrated GPU, phone,
+     remote desktop, software GL), step the render resolution down instead of
+     letting every scroll frame take hundreds of milliseconds. Averages over
+     ~1.5 s so a single slow frame (tab switch, GC) never triggers it. */
+  let qualityLevel = 0; // 0 = full cap, 1 = 1.0x, 2 = 0.75x
+  let sampleFrames = 0;
+  let sampleTime = 0;
+  const applyQuality = (level) => {
+    qualityLevel = level;
+    const scale = level >= 2 ? 0.75 : level === 1 ? 1.0 : 1;
+    const dpr = Math.min(window.devicePixelRatio || 1, dprCap) * scale;
+    renderer.setPixelRatio(dpr);
+    renderer.setSize(viewportW, viewportH, false);
+    composer.setPixelRatio(dpr);
+    composer.setSize(viewportW, viewportH);
+  };
+  const watchFrame = (dt) => {
+    if (prefersReduced || qualityLevel >= 2) return;
+    /* ignore huge gaps (hidden tab, long task) and the first moments */
+    if (dt > 0.4) {
+      sampleFrames = 0;
+      sampleTime = 0;
+      return;
+    }
+    sampleFrames += 1;
+    sampleTime += dt;
+    /* A single bad frame is enough evidence on slow GPUs; wait for 25 frames
+       or 2 s of wall time, whichever comes first. */
+    if (sampleFrames < 25 && sampleTime < 2.0) return;
+    const avg = sampleTime / sampleFrames;
+    sampleFrames = 0;
+    sampleTime = 0;
+    if (avg > 0.040) {
+      /* under ~25 fps — drop resolution one notch */
+      applyQuality(qualityLevel + 1);
+      /* add a tiny visible marker for QA */
+      document.documentElement.dataset.perf = String(qualityLevel);
+    }
+  };
+
   return {
     setProgressTarget: (p) => {
       progressTarget = clamp(p, 0, 1);
     },
-    update,
+    update: (dt, time, px, py) => {
+      watchFrame(dt);
+      updateScene(dt, time, px, py);
+    },
     render,
     resize,
     dispose,

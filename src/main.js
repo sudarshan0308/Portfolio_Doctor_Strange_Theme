@@ -309,6 +309,28 @@ function boot() {
   /* ---------- 3D portal scene ---------- */
   const scene = buildPortalScene(canvas, { isMobile, prefersReduced });
 
+  /* ---------- Deferred editorial photos ----------
+     The two source photos are ~5 MB at full resolution. They only appear in
+     the About / Skills / Experience / Projects sheets, so they are attached
+     AFTER the portal is up and the first frames have painted — the landing
+     screen never waits on them. */
+  const attachDeferredImages = () => {
+    document.querySelectorAll('.eldritch-frame img[data-src]').forEach((img) => {
+      const src = img.getAttribute('data-src');
+      if (!src) return;
+      img.removeAttribute('data-src');
+      img.src = src;
+    });
+  };
+  const scheduleImages = () => {
+    if (typeof window.requestIdleCallback === 'function') {
+      window.requestIdleCallback(attachDeferredImages, { timeout: 2500 });
+    } else {
+      window.setTimeout(attachDeferredImages, 900);
+    }
+  };
+  scheduleImages();
+
   /* ---------- Scroll track height (defines the page scroll length) ---------- */
   const scrollTrack = document.getElementById('scroll-track');
   const totalScrollVh = isMobile ? 5600 : 6800;
