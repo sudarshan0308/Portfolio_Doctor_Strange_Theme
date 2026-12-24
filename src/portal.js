@@ -293,8 +293,11 @@ export function buildPortalScene(canvas, options = {}) {
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.0;
-  const maxDpr = isMobile || prefersReduced ? 1.25 : 1.5;
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxDpr));
+  /* Shared DPR cap: mobile / reduced-motion renders at 1.25x, desktop at 1.5x.
+     Used by the renderer, the composer AND resize() so they never disagree. */
+  const dprCap = isMobile || prefersReduced ? 1.25 : 1.5;
+  const getDpr = () => Math.min(window.devicePixelRatio || 1, dprCap);
+  renderer.setPixelRatio(getDpr());
 
   const scene = new THREE.Scene();
   scene.fog = new THREE.FogExp2(PALETTE.void, 0.0028);
@@ -730,12 +733,11 @@ export function buildPortalScene(canvas, options = {}) {
 
   /* ==========================================================================
    *  POST-PROCESSING — crisp additive glow, no blur artifacts
-   *  Render at half-res on mobile/reduced-motion to save GPU bandwidth
+   *  EffectComposer inherits the renderer's capped DPR and pushes its own size
+   *  down to every pass (bloom + OutputPass). Do NOT call setPixelRatio() on a
+   *  pass — OutputPass has no such method and it aborted boot().
    * ========================================================================== */
-  const dpr = Math.min(window.devicePixelRatio || 1, isMobile || prefersReduced ? 1.25 : 1.5);
-
   const composer = new EffectComposer(renderer);
-  composer.setPixelRatio(dpr);
   composer.addPass(new RenderPass(scene, camera));
 
   const bloomStrength = isMobile || prefersReduced ? 0.35 : 0.5;
@@ -746,7 +748,6 @@ export function buildPortalScene(canvas, options = {}) {
 
   /* OutputPass handles tone mapping + sRGB so the image stays razor sharp */
   const outputPass = new OutputPass();
-  outputPass.setPixelRatio(dpr);
   composer.addPass(outputPass);
 
   /* ==========================================================================
@@ -904,7 +905,9 @@ export function buildPortalScene(canvas, options = {}) {
   function resize() {
     viewportW = window.innerWidth;
     viewportH = window.innerHeight;
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    /* Keep the capped DPR (calling setPixelRatio with 2 here would undo the
+       mobile / low-power cap and blow up the framebuffer on HiDPI screens). */
+    const dpr = getDpr();
     renderer.setPixelRatio(dpr);
     renderer.setSize(viewportW, viewportH, false);
     composer.setPixelRatio(dpr);
