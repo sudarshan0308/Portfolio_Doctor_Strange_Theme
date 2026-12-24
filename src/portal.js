@@ -293,7 +293,7 @@ export function buildPortalScene(canvas, options = {}) {
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.0;
-  const maxDpr = isMobile ? 2 : 2;
+  const maxDpr = isMobile || prefersReduced ? 1.25 : 1.5;
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, maxDpr));
 
   const scene = new THREE.Scene();
@@ -730,18 +730,23 @@ export function buildPortalScene(canvas, options = {}) {
 
   /* ==========================================================================
    *  POST-PROCESSING — crisp additive glow, no blur artifacts
+   *  Render at half-res on mobile/reduced-motion to save GPU bandwidth
    * ========================================================================== */
+  const dpr = Math.min(window.devicePixelRatio || 1, isMobile || prefersReduced ? 1.25 : 1.5);
+
   const composer = new EffectComposer(renderer);
+  composer.setPixelRatio(dpr);
   composer.addPass(new RenderPass(scene, camera));
 
-  const bloomStrength = isMobile ? 0.45 : 0.5;
-  const bloomRadius = 0.38;
-  const bloomThreshold = 0.38;
+  const bloomStrength = isMobile || prefersReduced ? 0.35 : 0.5;
+  const bloomRadius = isMobile || prefersReduced ? 0.25 : 0.38;
+  const bloomThreshold = isMobile || prefersReduced ? 0.25 : 0.38;
   const bloomPass = new UnrealBloomPass(new THREE.Vector2(1, 1), bloomStrength, bloomRadius, bloomThreshold);
   composer.addPass(bloomPass);
 
   /* OutputPass handles tone mapping + sRGB so the image stays razor sharp */
   const outputPass = new OutputPass();
+  outputPass.setPixelRatio(dpr);
   composer.addPass(outputPass);
 
   /* ==========================================================================

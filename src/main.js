@@ -251,7 +251,14 @@ function createSheetController() {
       el.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0)`;
       el.style.visibility = opacity > 0.002 ? 'visible' : 'hidden';
       el.style.pointerEvents = 'none';
-      el.style.filter = `blur(${((1 - opacity) * 6).toFixed(1)}px)`;
+      // removed per-frame filter: blur(...) paint; only opacity & transform animate
+
+      // will-change only on active/visible sheets; hidden sheets get no paint promotion
+      if (active) {
+        el.style.willChange = 'transform, opacity';
+      } else {
+        el.style.willChange = 'auto';
+      }
 
       if (active !== inApplied[key]) {
         inApplied[key] = active;
@@ -339,6 +346,20 @@ function boot() {
   let auraX = auraTX;
   let auraY = auraTY;
 
+  let lastHighlightedCard = null;
+  let rafCardSpotlight = 0;
+
+  const updateCardSpotlight = () => {
+    rafCardSpotlight = 0;
+    if (lastHighlightedCard) {
+      const r = lastHighlightedCard.getBoundingClientRect();
+      const mx = ((pointer.x - r.left) / r.width) * 100 + '%';
+      const my = ((pointer.y - r.top) / r.height) * 100 + '%';
+      lastHighlightedCard.style.setProperty('--mx', mx);
+      lastHighlightedCard.style.setProperty('--my', my);
+    }
+  };
+
   window.addEventListener(
     'pointermove',
     (e) => {
@@ -348,16 +369,44 @@ function boot() {
       auraTY = e.clientY;
       if (aura) aura.style.opacity = '1';
 
-      /* Project-card spotlight */
+      /* Batch card spotlight via rAF - avoid getBoundingClientRect() on every event */
+      if (rafCardSpotlight === 0) {
+        rafCardSpotlight = requestAnimationFrame(updateCardSpotlight);
+      }
+
       const card = e.target && e.target.closest ? e.target.closest('.project') : null;
-      if (card) {
-        const r = card.getBoundingClientRect();
-        card.style.setProperty('--mx', `${((e.clientX - r.left) / r.width) * 100}%`);
-        card.style.setProperty('--my', `${((e.clientY - r.top) / r.height) * 100}%`);
+      if (card !== lastHighlightedCard) {
+        // Schedule update for next rAF frame
+        if (lastHighlightedCard) {
+          lastHighlightedCard.style.setProperty('--mx', '');
+          lastHighlightedCard.style.setProperty('--my', '');
+        }
+        if (card) {
+          // We'll compute position in the rAF callback, but we need rect
+          // Store the card and let rAF handle it
+          lastHighlightedCard = card;
+        }
       }
     },
     { passive: true }
   );
+
+  // Also handle pointerleave to clear spotlight
+  window.addEventListener('pointerleave', () => {
+    pointer.tx = 0;
+    pointer.ty = 0;
+    if (aura) aura.style.opacity = '0';
+    lastHighlightedCard = null;
+    if (rafCardSpotlight) {
+      cancelAnimationFrame(rafCardSpotlight);
+      rafCardSpotlight = 0;
+    }
+    if (lastHighlightedCard) {
+      lastHighlightedCard.style.setProperty('--mx', '');
+      lastHighlightedCard.style.setProperty('--my', '');
+      lastHighlightedCard = null;
+    }
+  });
   window.addEventListener('pointerleave', () => {
     pointer.tx = 0;
     pointer.ty = 0;
