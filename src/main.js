@@ -127,7 +127,7 @@ export const portfolioData = {
       name: 'SkillStack',
       glyph: '◈',
       year: '2025',
-      description: 'A full-stack skill-tracking platform with authentication, progress analytics and a responsive React UI.',
+      description: 'Full-stack skill-tracking platform with authentication, progress analytics and a responsive React UI.',
       tags: ['React', 'Node.js', 'PostgreSQL', 'Drizzle ORM'],
       live: 'https://skillstack-s36k.onrender.com/',
       github: 'https://github.com/sudarshan0308/SkillStack',
@@ -136,21 +136,21 @@ export const portfolioData = {
       name: 'Mobile Price Range Classifier',
       glyph: '◎',
       year: '2024',
-      description: 'Machine-learning model that predicts mobile phone price ranges from hardware specs.',
+      description: 'Machine-learning classification model predicting mobile phone price brackets from hardware specifications.',
       tags: ['Python', 'TensorFlow', 'Scikit-learn'],
     },
     {
       name: 'Glaucoma Detection from Retinal Images',
       glyph: '✦',
       year: '2024',
-      description: 'Deep-learning pipeline for automated glaucoma detection from retinal fundus images.',
+      description: 'Deep learning and computer vision pipeline classifying glaucoma from retinal fundus images.',
       tags: ['Python', 'PyTorch', 'Computer Vision'],
     },
     {
       name: 'Game Bot — Reinforcement Learning',
       glyph: '✧',
       year: '2023',
-      description: 'An AI agent that learns to play classic games through reward-driven policy optimisation.',
+      description: 'Reinforcement learning agent trained to play and adapt in game environments through reward-driven policy optimisation.',
       tags: ['Python', 'Reinforcement Learning', 'OpenAI Gym'],
     },
   ],
@@ -356,7 +356,11 @@ function boot() {
      wheel/touch input and freezes the journey, so the card body is clipped
      (overflow: hidden — NOT user scrollable) and its scrollTop is driven by
      page progress past the point where the card becomes active. The card
-     header stays pinned above the scrolling body. */
+     header stays pinned above the scrolling body.
+
+     This applies on mobile too (the mobile CSS gives .projects-card a capped
+     height + clipped body, so the same progress-driven scroll reveals all
+     four items without introducing a nested scroller). */
   const tallCards = [
     { body: document.querySelector('#stage-experience .timeline'), win: SHEET_WINDOWS.experience },
     { body: document.querySelector('#stage-projects .projects-grid'), win: SHEET_WINDOWS.projects },

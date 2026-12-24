@@ -857,6 +857,12 @@ button {
   border: 1px solid rgba(255, 179, 0, 0.18);
   transition: transform 0.45s var(--ease), border-color 0.45s var(--ease), box-shadow 0.45s var(--ease), background 0.45s var(--ease);
   overflow: hidden;
+  /* Non-interactive card: no pointer cursor, no click affordance. Vertical
+     page scroll always wins (touch-action: pan-y). */
+  cursor: default;
+  touch-action: pan-y;
+  -webkit-user-select: text;
+  user-select: text;
 }
 .project::after {
   content: '';
@@ -905,12 +911,18 @@ button {
   font-weight: 700;
   color: var(--core);
   letter-spacing: 0.01em;
+  /* Titles wrap naturally — never single-line truncated. */
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.3;
 }
 .project p {
   margin: 0;
   font-size: 0.86rem;
   color: var(--muted);
   flex: 1;
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 .project-tags {
   display: flex;
@@ -1190,9 +1202,52 @@ button {
   .experience-card, .projects-card { padding: 4px 0; }
   .experience-card .card-head, .projects-card .card-head { padding: 22px 20px 0; }
   .timeline { padding: 4px 20px 22px 40px; }
-  .timeline::before { left: 22px; }
-  .tl-item::before { left: -23px; }
-  .projects-grid { padding: 4px 20px 22px; grid-template-columns: 1fr; }
+  .projects-grid { padding: 4px 20px 22px; grid-template-columns: 1fr; gap: 12px; }
+  /* Mobile projects: the card fills the available viewport height and its
+     body is clipped (not user-scrollable). main.js drives the body's
+     scrollTop from page progress so all 4 items are reachable WITHOUT
+     creating a nested scroller (which swallowed wheel/touch and froze the
+     journey). */
+  .projects-card {
+    max-height: calc(100svh - 160px);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .projects-card .card-head {
+    flex: 0 0 auto;
+  }
+  .projects-card .projects-grid {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow: hidden;
+    /* Grid rows must NOT shrink to fit — otherwise the cards squash and
+       clip their own text (overflow: hidden) instead of overflowing the
+       grid. Overflowing the grid is what lets main.js scroll it by progress. */
+    align-content: start;
+    grid-auto-rows: max-content;
+  }
+  .projects-grid .project {
+    flex-shrink: 0;
+  }
+  .project {
+    padding: 16px 16px 14px;
+    gap: 8px;
+  }
+  .project h3 {
+    font-size: 1rem;
+    line-height: 1.35;
+  }
+  .project p {
+    font-size: 0.83rem;
+    line-height: 1.5;
+  }
+  .project-top { gap: 10px; }
+  .project-tags { gap: 5px; }
+  .tag { font-size: 10.5px; padding: 4px 8px; }
+  .project-links { gap: 8px; }
+  .project-links .btn-small { padding: 7px 11px; font-size: 11px; }
+  .project:hover { transform: none; }
   .contact-card { padding: 30px 20px 26px; }
   .hero-name { letter-spacing: 0.0em; }
   .hero-role { letter-spacing: 0.2em; }
@@ -1219,8 +1274,34 @@ body {
   box-sizing: border-box;
 }
 
-/* Hide native scrollbars while preserving scroll functionality */
+/* Hide native scrollbars while preserving scroll functionality.
+   Desktop only: on mobile (<= 768px) a slim custom scrollbar is shown below so
+   users can see where they are in the 6800vh journey. */
 html {
   scrollbar-width: none;
   -webkit-scrollbar: none;
+}
+
+/* ---------- MOBILE SCROLLBAR (<= 768px) ----------
+   Thin gold thumb on the document scroller. Only the scrollbar is styled —
+   no overflow changes, so no second scroll container is introduced. */
+@media (max-width: 768px) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 179, 0, 0.75) rgba(255, 255, 255, 0.04);
+  }
+  html::-webkit-scrollbar {
+    display: block;
+    width: 4px;
+  }
+  html::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.04);
+  }
+  html::-webkit-scrollbar-thumb {
+    background: rgba(255, 179, 0, 0.75);
+    border-radius: 999px;
+  }
+  html::-webkit-scrollbar-thumb:active {
+    background: rgba(255, 196, 60, 0.95);
+  }
 }
